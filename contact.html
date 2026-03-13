@@ -1,0 +1,184 @@
+
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>احجز من هنا</title>
+  <link rel="stylesheet" href="style.css">
+ </head>
+<body>
+  <div class="container">
+    <aside class="sidebar left">
+      <h2>الفندق</h2>
+      <nav>
+        <a href="index.html">الرئيسية</a>
+        <a href="about.html">المرافق المقدمة</a>
+        <a href="contact.html">احجز من هنا</a>
+        <a href="contact2.html">تواصل معنا</a>
+      </nav>
+    </aside>
+
+    <section class="content">
+      <header>احجز من هنا</header>
+      <p class="english">Click to make a reservation.</p>
+
+      <div class="title">
+        <button onclick="document.body.style.zoom='150%'">+</button>
+        <button onclick="document.body.style.zoom='100%'">-</button>
+        <button id="toggle-wheel-zoom" onclick="toggleWheelZoom()">تفعيل</button>        <button id="read-page-btn" onclick="togglePageRead()">اقرأ له</button>      </div>
+
+      <p>أرسل بيانات الحجز الأساسية وسنعود للاتصال بك لتأكيد التفاصيل.</p>
+
+      <div class="contact-form-section">
+        <form class="contact-form" action="#" method="post">
+          <label>الاسم</label>
+          <input type="text" name="name" placeholder="اسمك" required>
+
+          <label>البريد الإلكتروني</label>
+          <input type="email" name="email" placeholder="example@gmail.com">
+
+          <label>رقم الجوال</label>
+          <input type="tel" name="phone" placeholder="07xxxxxxxx" required>
+
+          <label>الحزمة المطلوبة</label>
+          <select name="package">
+            <option value="ميزة">الحزمة المميزة</option>
+            <option value="كلاسيكية">الحزمة الكلاسيكية</option>
+            <option value="يومية">الحزمة اليومية</option>
+            <option value="مخصصة">الحزمة المخصصة</option>
+          </select>
+
+          <label>ملاحظات إضافية</label>
+          <textarea name="notes" rows="4" placeholder="ملاحظات إن وجدت"></textarea>
+
+          <button type="submit" class="cta-button">إرسال الحجز</button>
+        </form>
+      </div>
+
+      <!-- أيقونات التواصل نُقلت إلى صفحة تواصل معنا -->
+
+    </section>
+
+    <aside class="sidebar right">
+      <h2>الخدمات</h2>
+      <nav>
+        <a href="workouts.html">الحزمة المميزة</a>
+        <a href="nutrition.html">الحزمة الكلاسيكية</a>
+        <a href="tips.html">الحزمة اليومية</a>
+        <a href="custom.html">الحزمة المخصصة</a>
+      </nav>
+    </aside>
+  </div>
+
+</div>
+
+<script>
+  let currentZoom = 100;
+  let wheelZoomEnabled = localStorage.getItem('wheelZoomEnabled') !== 'false';
+  let wheelListener;
+  
+  function handleWheel(event) {
+    if (!wheelZoomEnabled) return;
+    
+    event.preventDefault();
+    
+    if (event.deltaY > 0) {
+      currentZoom = Math.max(50, currentZoom - 5);
+    } else {
+      currentZoom = Math.min(300, currentZoom + 5);
+    }
+    
+    document.body.style.zoom = currentZoom + '%';
+  }
+  
+  function toggleWheelZoom() {
+    wheelZoomEnabled = !wheelZoomEnabled;
+    localStorage.setItem('wheelZoomEnabled', wheelZoomEnabled);
+    const btn = document.getElementById('toggle-wheel-zoom');
+    if (wheelZoomEnabled) {
+      btn.textContent = 'تعطيل';
+      btn.style.backgroundColor = '#4CAF50';
+      document.addEventListener('wheel', handleWheel, { passive: false });
+    } else {
+      btn.textContent = 'تفعيل';
+      btn.style.backgroundColor = '#f44336';
+      document.removeEventListener('wheel', handleWheel);
+    }
+  }
+  
+  function initializeButton() {
+    const btn = document.getElementById('toggle-wheel-zoom');
+    if (wheelZoomEnabled) {
+      btn.textContent = 'تعطيل';
+      btn.style.backgroundColor = '#4CAF50';
+      document.addEventListener('wheel', handleWheel, { passive: false });
+    } else {
+      btn.textContent = 'تفعيل';
+      btn.style.backgroundColor = '#f44336';
+    }
+  }
+  
+  let isPageReading = false;
+  
+  function getPageText() {
+    const engs = document.querySelectorAll('.content .english');
+    let text = '';
+    engs.forEach(e => { text += e.innerText.trim() + ' '; });
+    text = text.replace(/[^\u0600-\u06FF\u0000-\u007Fa-zA-Z0-9 ]+/g, '');
+    return text.trim();
+  }
+  
+  function togglePageRead() {
+    const btn = document.getElementById('read-page-btn');
+    
+    if (isPageReading) {
+      speechSynthesis.cancel();
+      isPageReading = false;
+      btn.textContent = 'اقرأ له';
+      btn.style.backgroundColor = '#f44336';
+    } else {
+      const pageText = getPageText();
+      if (pageText.length === 0) {
+        alert('لا يوجد نص لقراءته بالصفحة');
+        return;
+      }
+      
+      isPageReading = true;
+      btn.textContent = 'إيقاف';
+      btn.style.backgroundColor = '#4CAF50';
+      
+      const utterance = new SpeechSynthesisUtterance(pageText);
+      utterance.lang = 'ar-SA';
+      utterance.rate = 0.8;
+      utterance.pitch = 1;
+      utterance.volume = 1;
+      
+      utterance.onend = function() {
+        isPageReading = false;
+        btn.textContent = 'اقرأ له';
+        btn.style.backgroundColor = '#f44336';
+      };
+      
+      utterance.onerror = function(e) {
+        console.error('خطأ في القراءة:', e);
+        isPageReading = false;
+        btn.textContent = 'اقرأ له';
+        btn.style.backgroundColor = '#f44336';
+      };
+      
+      speechSynthesis.speak(utterance);
+    }
+  }
+  
+  document.addEventListener('DOMContentLoaded', function() {
+    const btn = document.getElementById('read-page-btn');
+    if (btn) {
+      btn.style.backgroundColor = '#f44336';
+    }
+  });
+
+</script>
+</body>
+</html>
+

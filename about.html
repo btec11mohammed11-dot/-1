@@ -1,0 +1,212 @@
+<html lang="ar" dir="rtl">
+<head>
+  <title>المرافق المقدمة</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <aside class="sidebar left">
+      <h2>الفندق</h2>
+      <nav>
+        <a href="index.html">الرئيسية</a>
+        <a href="about.html">المرافق المقدمة</a>
+        <a href="contact.html">احجز من هنا</a>
+        <a href="contact2.html">تواصل معنا</a>
+      </nav>
+    </aside>
+    <div class="content">
+      <header>المرافق المقدمة</header>
+      <p class="english">Explore the facilities we offer at Loving Homes.</p>
+
+      <div class="title">
+        <button onclick="document.body.style.zoom='150%'">+</button>
+        <button onclick="document.body.style.zoom='100%'">-</button>
+        <button id="toggle-wheel-zoom" onclick="toggleWheelZoom()">تفعيل</button>        <button id="read-page-btn" onclick="togglePageRead()">اقرأ له</button>      </div>
+
+      <p>نقدم في فندق لوفينغ هومز مجموعة متكاملة من المرافق والخدمات المصمّمة لراحة حيوانك الأليف ورضاك الكامل. فيما يلي الخدمات الأساسية والمرافق الإضافية مرتّبة بطريقة واضحة ومختصرة:</p>
+
+      <table class="features-table">
+        <thead>
+          <tr>
+            <th>الخدمة</th>
+            <th>الوصف</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="feature-title">الخدمات البيطرية 24/7</td>
+            <td>فريق بيطري متاح على مدار الساعة للحالات الطارئة والمتابعة الطبية الدورية، مع إمكانية النقل إلى المستشفى عند الحاجة.</td>
+          </tr>
+          <tr>
+            <td class="feature-title">خدمة التوصيل من وإلى الموقع</td>
+            <td>نقدّم خدمة نقل آمنة ومريحة لحيوانك من منزلك إلى الفندق والعكس، مع إمكانية حجز المواعيد مسبقًا.</td>
+          </tr>
+          <tr>
+            <td class="feature-title">غرفة مزوّدة بتدفئة/تبريد أرضي وتلفزيون</td>
+            <td>غرف مريحة تحتوي نظام تدفئة وتبريد تحت الأرضية لتوفير بيئة مريحة، بالإضافة إلى تلفزيون لعرض مشاهد هادئة ومناسبة للحيوانات.</td>
+          </tr>
+          <tr>
+            <td class="feature-title">صالة الحلاقة</td>
+            <td>خدمات حلاقة واستحمام احترافية مع منتجات آمنة ومتوافقة مع البشرة الحساسة للحيوانات.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>ومرافق أخرى مثل:</h3>
+      <div class="facilities-grid">
+        <div class="facility-card">
+          <h4>مراقبة الحيوانات الأليفة</h4>
+          <p>مراقبة يومية وتحديثات صور وفيديو تُرسل إلى صاحب الحيوان عند الطلب.</p>
+        </div>
+        <div class="facility-card">
+          <h4>التمشية في الغابات</h4>
+          <p>رحلات مشي آمنة ومراقبة في مناطق طبيعية ملائمة لكلاب النشاط.</p>
+        </div>
+        <div class="facility-card">
+          <h4>مساحات العشب الخاصة</h4>
+          <p>مساحات علف ومشي خاصة تضمن الخصوصية والنشاط الحر للكلاب.</p>
+        </div>
+        <div class="facility-card">
+          <h4>حظيرة لعب داخلية</h4>
+          <p>منطقة ألعاب داخلية مجهزة بأنشطة ترفيهية وحواجز أمان مناسبة لجميع الأحجام.</p>
+        </div>
+      </div>
+
+      <div style="display: flex; justify-content: space-around; margin: 20px 0; flex-wrap: wrap;">
+        <div style="border: 3px solid #4CAF50; border-radius: 10px; padding: 10px; margin: 10px; background-color: #f9f9f9;">
+          <img src="صورة كلاب في مساحة عشب خاصة.jpg" alt="صورة كلب في مساحة عشب خاصة" style="width: 200px; height: 150px; object-fit: cover; border-radius: 5px; transition: transform 0.3s ease, box-shadow 0.3s ease;" onmouseover="this.style.transform='scale(1.1)'; this.style.boxShadow='0 8px 16px rgba(0,0,0,0.2)';" onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='none';">
+        </div>
+        <div style="border: 3px solid #4CAF50; border-radius: 10px; padding: 10px; margin: 10px; background-color: #f9f9f9;">
+          <img src="صورة كلب يتمشى في العشب.jpg" alt="صورة كلب يتمشى في العشب" style="width: 200px; height: 150px; object-fit: cover; border-radius: 5px; transition: transform 0.3s ease, box-shadow 0.3s ease;" onmouseover="this.style.transform='scale(1.1)'; this.style.boxShadow='0 8px 16px rgba(0,0,0,0.2)';" onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='none';">
+        </div>
+        <div style="border: 3px solid #4CAF50; border-radius: 10px; padding: 10px; margin: 10px; background-color: #f9f9f9;">
+          <img src="صورة كلب على العشب.jpg" alt="صورة كلب على العشب" style="width: 200px; height: 150px; object-fit: cover; border-radius: 5px; transition: transform 0.3s ease, box-shadow 0.3s ease;" onmouseover="this.style.transform='scale(1.1)'; this.style.boxShadow='0 8px 16px rgba(0,0,0,0.2)';" onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='none';">
+        </div>
+      </div>
+
+      <div style="text-align: center; margin: 20px 0;">
+        <div style="border: 3px solid #4CAF50; border-radius: 10px; padding: 10px; display: inline-block; background-color: #f9f9f9;">
+          <img src="صورة كلب في العشب.jpg" alt="صورة كلب في العشب" style="width: 200px; height: 150px; object-fit: cover; border-radius: 5px; transition: transform 0.3s ease, box-shadow 0.3s ease;" onmouseover="this.style.transform='scale(1.1)'; this.style.boxShadow='0 8px 16px rgba(0,0,0,0.2)';" onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='none';">
+        </div>
+      </div>
+
+    </div>
+    <aside class="sidebar right">
+      <h2>الخدمات</h2>
+      <nav>
+        <a href="workouts.html">الحزمة المميزة</a>
+        <a href="nutrition.html">الحزمة الكلاسيكية</a>
+        <a href="tips.html">الحزمة اليومية</a>
+        <a href="custom.html">الحزمة المخصصة</a>
+      </nav>
+    </aside>
+  </div>
+
+<script>
+  let currentZoom = 100;
+  let wheelZoomEnabled = localStorage.getItem('wheelZoomEnabled') !== 'false';
+  let wheelListener;
+  
+  function handleWheel(event) {
+    if (!wheelZoomEnabled) return;
+    
+    event.preventDefault();
+    
+    if (event.deltaY > 0) {
+      currentZoom = Math.max(50, currentZoom - 5);
+    } else {
+      currentZoom = Math.min(300, currentZoom + 5);
+    }
+    
+    document.body.style.zoom = currentZoom + '%';
+  }
+  
+  function toggleWheelZoom() {
+    wheelZoomEnabled = !wheelZoomEnabled;
+    localStorage.setItem('wheelZoomEnabled', wheelZoomEnabled);
+    const btn = document.getElementById('toggle-wheel-zoom');
+    if (wheelZoomEnabled) {
+      btn.textContent = 'تعطيل';
+      btn.style.backgroundColor = '#4CAF50';
+      document.addEventListener('wheel', handleWheel, { passive: false });
+    } else {
+      btn.textContent = 'تفعيل';
+      btn.style.backgroundColor = '#f44336';
+      document.removeEventListener('wheel', handleWheel);
+    }
+  }
+  
+  function initializeButton() {
+    const btn = document.getElementById('toggle-wheel-zoom');
+    if (wheelZoomEnabled) {
+      btn.textContent = 'تعطيل';
+      btn.style.backgroundColor = '#4CAF50';
+      document.addEventListener('wheel', handleWheel, { passive: false });
+    } else {
+      btn.textContent = 'تفعيل';
+      btn.style.backgroundColor = '#f44336';
+    }
+  }
+  
+  let isPageReading = false;
+  
+  function getPageText() {
+    const engs = document.querySelectorAll('.content .english');
+    let text = '';
+    engs.forEach(e => { text += e.innerText.trim() + ' '; });
+    text = text.replace(/[^\u0600-\u06FF\u0000-\u007Fa-zA-Z0-9 ]+/g, '');
+    return text.trim();
+  }
+  
+  function togglePageRead() {
+    const btn = document.getElementById('read-page-btn');
+    
+    if (isPageReading) {
+      speechSynthesis.cancel();
+      isPageReading = false;
+      btn.textContent = 'اقرأ له';
+      btn.style.backgroundColor = '#f44336';
+    } else {
+      const pageText = getPageText();
+      if (pageText.length === 0) {
+        alert('لا يوجد نص لقراءته بالصفحة');
+        return;
+      }
+      
+      isPageReading = true;
+      btn.textContent = 'إيقاف';
+      btn.style.backgroundColor = '#4CAF50';
+      
+      const utterance = new SpeechSynthesisUtterance(pageText);
+      utterance.lang = 'ar-SA';
+      utterance.rate = 0.8;
+      utterance.pitch = 1;
+      utterance.volume = 1;
+      
+      utterance.onend = function() {
+        isPageReading = false;
+        btn.textContent = 'اقرأ له';
+        btn.style.backgroundColor = '#f44336';
+      };
+      
+      utterance.onerror = function(e) {
+        console.error('خطأ في القراءة:', e);
+        isPageReading = false;
+        btn.textContent = 'اقرأ له';
+        btn.style.backgroundColor = '#f44336';
+      };
+      
+      speechSynthesis.speak(utterance);
+    }
+  }
+  
+  document.addEventListener('DOMContentLoaded', function() {
+    const btn = document.getElementById('read-page-btn');
+    if (btn) {
+      btn.style.backgroundColor = '#f44336';
+    }
+  });
+
+</script>
+</body>
+</html>
